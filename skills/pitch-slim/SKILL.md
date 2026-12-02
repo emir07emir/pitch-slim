@@ -114,11 +114,9 @@ Write `## Top 5 Jury & Investor Q&A` with the 5 hardest technical/product questi
 
 If the **`impeccable`** skill is present in your available skills list, apply its `distill`, `critique`, and `polish` principles directly while authoring slides (without running external downloads). Always enforce these laws:
 
-- **Clear to a non-technical stranger (85 / 15 Rule):** Unless `--mode architecture` is explicitly chosen, **85% of the deck must focus on human problems, everyday user value, and visual product screens.** A non-technical judge, investor, or customer must understand every slide instantly.
-  - **Cap technical explanation at 1 slide max:** Mention the underlying technology on **at most one** clean "How It Works" slide using plain cause-and-effect language (e.g. *"Snap a photo → AI analyzes in 2s → Personalized plan"*).
-  - **Ban low-level code jargon on slides:** Never put file names (`scan.mjs`), function/variable names, API route paths (`/api/v1/auth`), database schemas, or `<pre class="code">` blocks onto slides unless `--mode architecture` is requested or the product itself is literally a developer CLI/SDK.
+- **Clear to a stranger, rich in product substance:** Explain concepts in plain, compelling language without dumping raw internal file paths, variable names, or database column names onto slides (unless `--mode architecture` is requested or the product is a developer CLI/SDK). At the same time, **never make slides empty or vague** — every slide must carry concrete product detail, real UI screens/components, specific capabilities, or clear visual workflows.
 - **Mandatory Closing Slide (`l-close`):** Every deck **must** end with a dedicated `l-close` finale slide featuring a memorable closing line and a clear Thank You / Live Demo / Q&A sign-off in the target language.
-- **One idea & `<= 28` body words per slide.** Show real product UI, user journeys, or clean visual flows.
+- **One idea & `<= 35` body words per slide.** Show real product UI, user journeys, or clean visual flows.
 - **Zero AI-slop clichés:**
   - NO `✨` / `🚀` glowing pill badges above headings (use plain `.kicker`).
   - NO unprompted purple/indigo radial glows unless literally present in the project's CSS.
