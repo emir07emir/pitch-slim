@@ -1,0 +1,7 @@
+# Generated pitch deliverables during local testing
+pitch-output/
+pitch-output-*/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
