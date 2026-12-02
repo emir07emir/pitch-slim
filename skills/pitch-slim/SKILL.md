@@ -99,7 +99,9 @@ Write `## Top 5 Jury & Investor Q&A` with the 5 hardest technical/product questi
 
 ---
 
-## 3. Slide & Anti-Slop Laws
+## 3. Slide & Anti-Slop Laws (`impeccable` Integration)
+
+If the **`impeccable`** skill is present in your available skills list, apply its `distill`, `critique`, and `polish` principles directly while authoring slides (without running external downloads). Always enforce these rules:
 
 - **One idea & `<= 28` body words per slide.** Show real UI, real code, or real SVG architecture.
 - **Zero AI-slop clichés:**

@@ -9,9 +9,16 @@
 
 ## Install in One Command
 
+Install **`pitch-slim`** together with **[`pbakaus/impeccable`](https://github.com/pbakaus/impeccable)** (recommended — pairs `pitch-slim`'s slide engine with `impeccable`'s anti-AI-slop design rules):
+
 ```bash
-npx skills add https://github.com/emir07emir/pitch-slim.git -g
+npx skills add https://github.com/emir07emir/pitch-slim.git -g && npx skills add https://github.com/pbakaus/impeccable.git -g
 ```
+
+> **Windows PowerShell:**
+> ```powershell
+> npx skills add https://github.com/emir07emir/pitch-slim.git -g; npx skills add https://github.com/pbakaus/impeccable.git -g
+> ```
 
 Works across **Antigravity, Claude Code, Cursor, Gemini CLI, Codex, Windsurf**, and any agent supporting the open `SKILL.md` standard.
 
