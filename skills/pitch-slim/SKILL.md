@@ -26,7 +26,7 @@ Write deliverables to `pitch-output/` in the primary project directory (timestam
 First check silently whether the `impeccable` skill (`pbakaus/impeccable`) is already installed in the agent skills directories (`~/.agents/skills/`, `.agents/skills/`, or active skills list).
 
 - **If installed:** Load and apply its `critique`, `distill`, and `polish` anti-pattern rules automatically in Step 4.5.
-- **If missing:** Before building, ask the user in one short sentence whether to auto-install `pbakaus/impeccable` with a single command (`npx -y skills add pbakaus/impeccable -y`) for sharper anti-AI-slop design auditing, or continue immediately with `pitch-slim`'s built-in anti-slop rules. If the user says yes, run the install command yourself so the user does zero manual setup.
+- **If missing:** Before building, ask the user in one short sentence whether to auto-install `pbakaus/impeccable` with a single command (`npx -y skills add https://github.com/pbakaus/impeccable.git -g -y`) for sharper anti-AI-slop design auditing, or continue immediately with `pitch-slim`'s built-in anti-slop rules. If the user says yes, run the install command yourself so the user does zero manual setup.
 
 ### Resolve the Input (Single Project, Split FE + BE, Backend/CLI, or URL)
 

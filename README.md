@@ -12,13 +12,18 @@
 Install **`pitch-slim`** alongside **[`pbakaus/impeccable`](https://github.com/pbakaus/impeccable)** (recommended — supercharges Step 4.5 to hunt down and replace generic AI UI clichés):
 
 ```bash
-npx skills add <your-github-username>/pitch-slim && npx skills add pbakaus/impeccable
+npx skills add https://github.com/emir07emir/pitch-slim.git -g && npx skills add https://github.com/pbakaus/impeccable.git -g
 ```
+
+> **Windows PowerShell note:** Use `;` instead of `&&` on PowerShell 5:
+> ```powershell
+> npx skills add https://github.com/emir07emir/pitch-slim.git -g; npx skills add https://github.com/pbakaus/impeccable.git -g
+> ```
 
 Or install standalone (`pitch-slim` includes its own built-in anti-slop engine and can auto-install `impeccable` on demand):
 
 ```bash
-npx skills add <your-github-username>/pitch-slim
+npx skills add https://github.com/emir07emir/pitch-slim.git -g
 ```
 
 Works across **Antigravity, Claude Code, Cursor, Gemini CLI, Codex, Windsurf**, and any agent supporting the open `SKILL.md` standard.
