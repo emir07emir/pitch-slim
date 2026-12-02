@@ -65,9 +65,12 @@ html.static #viewport{align-items:flex-start;justify-content:flex-start}
 .l-metrics .metrics{display:flex;gap:112px;flex-wrap:wrap}
 .metric b{display:block;font-family:var(--font-display);font-weight:700;font-size:calc(150px*var(--k));line-height:1;letter-spacing:-.03em;color:var(--accent)}
 .metric span{display:block;margin-top:calc(12px*var(--k));font-size:calc(28px*var(--k));color:var(--muted);max-width:420px}
-.l-close{align-items:center;text-align:center}
-.l-close h2{max-width:1500px}
-.slide .cta{font-family:var(--font-mono);font-size:calc(34px*var(--k));padding:calc(20px*var(--k)) calc(34px*var(--k));border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);color:var(--fg)}
+.l-close{align-items:center;text-align:center;gap:calc(32px*var(--k))}
+.l-close .logo{height:calc(76px*var(--k));width:auto;display:block}
+.l-close h2{font-size:calc(88px*var(--k));max-width:1460px}
+.l-close .lede{max-width:980px;text-align:center}
+.l-close .meta{display:flex;gap:36px;flex-wrap:wrap;justify-content:center;font-family:var(--font-mono);font-size:calc(22px*var(--k));color:var(--muted);margin-top:calc(8px*var(--k))}
+.slide .cta{font-family:var(--font-mono);font-size:calc(32px*var(--k));padding:calc(20px*var(--k)) calc(36px*var(--k));border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);color:var(--fg)}
 
 /* ───────────── components ───────────── */
 .frame{width:100%;max-height:100%;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}

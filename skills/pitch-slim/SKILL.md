@@ -77,7 +77,7 @@ Each file is one `<section>` using the engine's auto-fitted `1920×1080` layout 
 - **`l-flow`** — `<div class="flow"><div class="step on"><span class="n">01</span><b>Step</b><span>Detail</span></div>...</div>` (3–4 steps) or inline `<svg class="diagram" viewBox="0 0 1400 520">`.
 - **`l-compare`** — `<div class="compare">` two-column Before vs. After.
 - **`l-metrics`** — Verifiable codebase numbers only (`<div class="metrics"><div class="metric"><b>1 cmd</b><span>replaces manual setup</span></div></div>`). Never fabricate user/revenue stats.
-- **`l-close`** — Centered closing thesis + `<div class="cta">`.
+- **`l-close`** *(Mandatory final slide on every deck)* — Centered closing takeaway (`<span class="kicker">`, `<h2>`), optional `<p class="lede">`, `<div class="cta">` (e.g. Thank You / Live Demo / Questions prompt or URL), and optional `<div class="meta">` sign-off.
 
 Include speaker cue & seconds budget inside `<aside class="notes">` on every slide:
 ```html
@@ -85,25 +85,40 @@ Include speaker cue & seconds budget inside `<aside class="notes">` on every sli
   <div class="copy">
     <span class="kicker">02 · Problem</span>
     <h2>Teams lose the last <mark>45 minutes</mark> fighting slide boxes.</h2>
-    <p class="lede">The code works, yet the demo stumbles because the story was rushed.</p>
+    <p class="lede">Great products stumble on stage when the story is rushed.</p>
   </div>
   <div class="visual">
-    <!-- Concrete UI / inline SVG diagram / real code here -->
+    <!-- Concrete UI / visual workflow here -->
   </div>
   <aside class="notes">Highlight the 45-minute crunch right before hackathon submission.</aside>
 </section>
 ```
 
+Example mandatory final slide (`work/slides/08-close.html`):
+```html
+<section class="slide l-close" data-time="15">
+  <span class="kicker">08 · Thank You</span>
+  <h2>Less slide pushing. <mark>Stronger</mark> demos.</h2>
+  <p class="lede">Ready for live demo and your questions.</p>
+  <div class="cta">Live Demo · Q&amp;A</div>
+  <aside class="notes">Pause, smile, thank the audience, and invite questions or transition into the live demo.</aside>
+</section>
+```
+
 ### C. `pitch-output/work/qna.md`
-Write `## Top 5 Jury & Investor Q&A` with the 5 hardest technical/product questions grounded in this codebase and concise answers (`build.mjs` compiles slide notes + `qna.md` into `pitch-notes.md` automatically).
+Write `## Top 5 Jury & Investor Q&A` with the 5 hardest technical/product questions grounded in this codebase and concise answers. **Keep deep technical details here in `qna.md` so the slides themselves stay effortless for non-technical listeners.** (`build.mjs` compiles slide notes + `qna.md` into `pitch-notes.md` automatically.)
 
 ---
 
-## 3. Slide & Anti-Slop Laws (`impeccable` Integration)
+## 3. Audience Clarity, Slide & Anti-Slop Laws (`impeccable` Integration)
 
-If the **`impeccable`** skill is present in your available skills list, apply its `distill`, `critique`, and `polish` principles directly while authoring slides (without running external downloads). Always enforce these rules:
+If the **`impeccable`** skill is present in your available skills list, apply its `distill`, `critique`, and `polish` principles directly while authoring slides (without running external downloads). Always enforce these laws:
 
-- **One idea & `<= 28` body words per slide.** Show real UI, real code, or real SVG architecture.
+- **Clear to a non-technical stranger (85 / 15 Rule):** Unless `--mode architecture` is explicitly chosen, **85% of the deck must focus on human problems, everyday user value, and visual product screens.** A non-technical judge, investor, or customer must understand every slide instantly.
+  - **Cap technical explanation at 1 slide max:** Mention the underlying technology on **at most one** clean "How It Works" slide using plain cause-and-effect language (e.g. *"Snap a photo → AI analyzes in 2s → Personalized plan"*).
+  - **Ban low-level code jargon on slides:** Never put file names (`scan.mjs`), function/variable names, API route paths (`/api/v1/auth`), database schemas, or `<pre class="code">` blocks onto slides unless `--mode architecture` is requested or the product itself is literally a developer CLI/SDK.
+- **Mandatory Closing Slide (`l-close`):** Every deck **must** end with a dedicated `l-close` finale slide featuring a memorable closing line and a clear Thank You / Live Demo / Q&A sign-off in the target language.
+- **One idea & `<= 28` body words per slide.** Show real product UI, user journeys, or clean visual flows.
 - **Zero AI-slop clichés:**
   - NO `✨` / `🚀` glowing pill badges above headings (use plain `.kicker`).
   - NO unprompted purple/indigo radial glows unless literally present in the project's CSS.
@@ -111,10 +126,10 @@ If the **`impeccable`** skill is present in your available skills list, apply it
   - NO thick `border-left: 4px solid` callouts or buzzwords (*"Revolutionize, Seamlessly, Game-changing, Çığır açan, Kusursuz deneyim"*).
 
 ### Narrative Arcs (`--mode`)
-- **`hackathon`:** Hook → Concrete Pain → Product Reveal → Real User Flow → Under the Hood Architecture → Hardest Engineering Solve → Impact / Next (`~3 min` total `data-time`).
-- **`yc`:** Problem → Working Solution → Why Now / Insight → Product & Technical Moat → Traction / Model → Vision.
-- **`showcase`:** Big Thesis → Hero UI Stage → 3 Signature Capabilities (1 per slide) → Craft/Speed Proof → Get Started.
-- **`architecture`:** Context → End-to-End System SVG Map → Request/Data Lifecycle → Before/After Code Ergonomics → Reliability.
+- **`hackathon`:** Hook → Everyday Human Pain → Meet the Product (Hero UI) → Step-by-Step User Experience → Signature Magic / Differentiator → How It Works Simply (1 Plain-Language Tech Slide) → Real-World Impact → **Closing: Thank You & Live Demo / Q&A (`l-close`)**.
+- **`yc`:** Concrete Problem → Working Solution → Why Now / Secret Insight → Product Experience & Proof → Simple How It Works & Defensibility → Business Model / Growth → **Closing & Ask (`l-close`)**.
+- **`showcase`:** Bold Thesis → Hero Product Stage → 3 User-Facing Capabilities (1 per slide) → Speed / Craft in Action → **Closing & Get Started (`l-close`)**.
+- **`architecture`** *(explicit technical audience only)*: Context → End-to-End System Map → Request/Data Lifecycle → Key Engineering Trade-off / Code → Reliability → **Closing & Q&A (`l-close`)**.
 
 ---
 

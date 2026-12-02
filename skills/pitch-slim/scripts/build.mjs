@@ -271,6 +271,19 @@ for (let idx = 0; idx < slideFiles.length; idx++) {
   assembledSlides.push(raw);
 }
 
+// Enforce mandatory closing slide (l-close) on the final slide
+const lastSlideRaw = assembledSlides[assembledSlides.length - 1] || '';
+const lastSlideName = slideFiles[slideFiles.length - 1] || 'last-slide';
+if (assembledSlides.length >= 3 && !/\bl-close\b/.test(lastSlideRaw)) {
+  failures.push(`${lastSlideName}: Final slide must be a dedicated closing slide (<section class="slide l-close">) with a memorable takeaway and Q&A / Demo sign-off`);
+}
+
+// Warn if deck overuses <pre> code blocks (hurts comprehension for non-technical audiences)
+const codeSlideCount = assembledSlides.filter(s => /<pre\b/i.test(s)).length;
+if (codeSlideCount > 1) {
+  warnings.push(`Deck contains ${codeSlideCount} slides with <pre> code blocks — keep at most 1 technical slide unless --mode architecture was explicitly requested`);
+}
+
 let engine = fs.readFileSync(ENGINE_PATH, 'utf8');
 engine = engine
   .replace('{{LANG}}', safeLang)
