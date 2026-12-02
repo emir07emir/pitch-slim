@@ -1,9 +1,9 @@
 # /pitch-slim
 
-> **You built the product. Now take the stage.**  
+> **You built the product. Now take the stage — fast.**  
 > Turn any open codebase (even split frontend + backend repos) into a zero-slop interactive HTML presentation engine, `1920×1080` PDF deck, and Q&A speaker prep — wearing your project's exact Design DNA.
 
-**One Markdown file. Zero bundled assets. Zero API keys.** Built entirely by your coding agent using the tools already on your machine.
+**Zero npm packages. Zero Playwright downloads. Zero API keys.** Powered by a pre-built stage engine and zero-dependency Node scripts that use your already-installed Chrome/Edge — cutting token usage and build time dramatically for last-minute hackathon crunches.
 
 ---
 
@@ -96,7 +96,13 @@ Examples:
 pitch-slim/
 ├── skills/
 │   └── pitch-slim/
-│       └── SKILL.md      # The entire engine — 1 file, 0 dependencies
+│       ├── SKILL.md            # Lean workflow & Design/Anti-Slop laws
+│       ├── assets/
+│       │   └── engine.html     # Pre-built 1920×1080 stage engine (F / S / G / QA / Print)
+│       └── scripts/
+│           ├── scan.mjs        # <1s core-file & Design DNA scanner (ignores noise)
+│           ├── build.mjs       # Modular slide merger + Base64 inliner + notes compiler
+│           └── check.mjs       # System Chrome/Edge headless overflow QA + 1080p PDF exporter
 ├── LICENSE
 └── README.md
 ```
