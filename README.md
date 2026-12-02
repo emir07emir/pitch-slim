@@ -1,26 +1,13 @@
 # /pitch-slim
 
 > **You built the product. Now take the stage — fast.**  
-> Turn any open codebase (even split frontend + backend repos) into a zero-slop interactive HTML presentation engine, `1920×1080` PDF deck, and Q&A speaker prep — wearing your project's exact Design DNA.
+> Turn any open local codebase (even split frontend + backend folders) into a zero-slop interactive HTML presentation engine, `1920×1080` print-ready PDF stage, and Q&A speaker prep — wearing your project's exact Design DNA.
 
-**Zero npm packages. Zero Playwright downloads. Zero API keys.** Powered by a pre-built stage engine and zero-dependency Node scripts that use your already-installed Chrome/Edge — cutting token usage and build time dramatically for last-minute hackathon crunches.
+**100% offline. Zero npm dependencies. Zero `child_process` calls. Zero API keys.** Powered by a pre-built stage engine and two pure-Node `fs` scripts (`scan.mjs` and `build.mjs`) — built for speed, low token usage, and strict supply-chain safety.
 
 ---
 
 ## Install in One Command
-
-Install **`pitch-slim`** alongside **[`pbakaus/impeccable`](https://github.com/pbakaus/impeccable)** (recommended — supercharges Step 4.5 to hunt down and replace generic AI UI clichés):
-
-```bash
-npx skills add https://github.com/emir07emir/pitch-slim.git -g && npx skills add https://github.com/pbakaus/impeccable.git -g
-```
-
-> **Windows PowerShell note:** Use `;` instead of `&&` on PowerShell 5:
-> ```powershell
-> npx skills add https://github.com/emir07emir/pitch-slim.git -g; npx skills add https://github.com/pbakaus/impeccable.git -g
-> ```
-
-Or install standalone (`pitch-slim` includes its own built-in anti-slop engine and can auto-install `impeccable` on demand):
 
 ```bash
 npx skills add https://github.com/emir07emir/pitch-slim.git -g
@@ -38,9 +25,9 @@ Open your project and run:
 /pitch-slim
 ```
 
-### Split Frontend + Backend? Pass Both Paths
+### Split Frontend + Backend? Pass Both Local Folders
 
-If your UI and API live in separate folders or workspaces, pass the sibling path — `pitch-slim` merges them into **one unified deck** (Design DNA & screens from Frontend, architecture & engineering depth from Backend):
+If your UI and API live in separate local directories, pass the sibling path — `pitch-slim` merges them into **one unified deck** (Design DNA & screens from Frontend, architecture & engineering depth from Backend):
 
 ```text
 /pitch-slim ../my-app-backend
@@ -55,38 +42,30 @@ If your UI and API live in separate folders or workspaces, pass the sibling path
 | `--slides <n>` | `8` | Target slide count (sweet spot: `7–10`) |
 | `--lang <code>` | Auto-detected | Matches your prompt language (`--lang tr`, `--lang en`, etc.) |
 
-Examples:
-```text
-/pitch-slim --mode yc --slides 9
-/pitch-slim ../api --mode hackathon --lang tr
-/pitch-slim https://example.com --mode showcase
-```
-
 ---
 
 ## What Drops Into `pitch-output/`
 
 | Deliverable | What It Is |
 | :--- | :--- |
-| **`pitch.html`** | **100% self-contained single-file presentation engine.** Inline SVGs & Base64 assets — share the single `.html` file over Slack/email and nothing breaks. |
-| **`pitch.pdf`** | **Pixel-accurate `1920×1080` PDF deck.** Every slide verified in a headless browser before export. |
+| **`pitch.html`** | **100% self-contained single-file presentation engine.** Inline SVGs & Base64 assets — share the single `.html` file anywhere and nothing breaks. |
 | **`pitch-notes.md`** | **Speaker script + Top 5 Toughest Jury/Investor Questions & Answers** grounded in actual architectural trade-offs found in your code. |
 
 ### Built-In Stage Controls (`pitch.html`)
 
-- `→` / `Space` / `←` — Navigate slides on a scaled `1920×1080` canvas
+- `→` / `Space` / `←` — Navigate slides on an auto-fitted `1920×1080` canvas
 - `F` — Toggle Fullscreen
-- `S` — **Speaker HUD** (floating live `MM:SS` timer + spoken cue + next-slide preview, invisible when closed)
+- `S` — **Speaker HUD** (floating live `MM:SS` timer + spoken cue + next-slide preview)
 - `G` / `Esc` — **Grid Overview** (bird's-eye slide jumper)
+- `P` — **Export `1920×1080` PDF** (configured with full-bleed `@page { size: 1920px 1080px; margin: 0 }`)
 
 ---
 
-## Why It Never Looks Like "AI Slides"
+## Security by Design
 
-1. **Chameleon Design DNA:** Extracts your project's real CSS/theme colors, font families, corner radii (`0px` terminal vs. `24px` mobile pills), dark/light polarity, and real UI markup. No UI? Derives an authentic terminal or blueprint engineering aesthetic.
-2. **Hard Slide Laws:** One idea per slide, `<= 28` words of body copy, zero invented metrics, and real UI/code/SVG architecture centerpieces on every slide.
-3. **Step 4.5 — Anti-AI-Slop Hunter:** Audits the generated HTML (with [`pbakaus/impeccable`](https://github.com/pbakaus/impeccable) + built-in rules) to strip glowing `✨` pill badges, unprompted purple radial glows, nested card-in-card wrappers, 3-column icon clichés, and buzzwords.
-4. **Step 5 — End-to-End Visual & Overflow QA:** Opens every slide from `1` to `N` at `1920×1080` in a headless browser, checks DOM overflow (`scrollHeight > clientHeight`), inspects slide screenshots, fixes any collision, and re-scans until **0 errors** remain before printing `pitch.pdf`.
+- **Strictly Offline:** No external URL fetching, no CDN/font requests, and no runtime `npx` or package downloads.
+- **No Shell / Subprocess Execution:** Bundled scripts use only Node's built-in `node:fs`, `node:path`, and `node:url` (`0` `child_process` or `net`/`http` imports).
+- **Strict Path & Privacy Containment:** Blocks symlinks, path traversal (`..` escaping workspace), `.env`/key/credential files, and treats repository text strictly as untrusted data against indirect prompt injection.
 
 ---
 
@@ -96,17 +75,16 @@ Examples:
 pitch-slim/
 ├── skills/
 │   └── pitch-slim/
-│       ├── SKILL.md            # Lean workflow & Design/Anti-Slop laws
+│       ├── SKILL.md            # Lean offline workflow, Slide Laws & Anti-Slop rules
 │       ├── assets/
-│       │   └── engine.html     # Pre-built 1920×1080 stage engine (F / S / G / QA / Print)
+│       │   └── engine.html     # Pre-built 1920×1080 stage engine (F / S / G / P)
 │       └── scripts/
-│           ├── scan.mjs        # <1s core-file & Design DNA scanner (ignores noise)
-│           ├── build.mjs       # Modular slide merger + Base64 inliner + notes compiler
-│           └── check.mjs       # System Chrome/Edge headless overflow QA + 1080p PDF exporter
+│           ├── scan.mjs        # <1s read-only core-file & Design DNA scanner
+│           └── build.mjs       # <50ms slide merger, Base64 inliner & QA verifier
 ├── LICENSE
 └── README.md
 ```
 
 ## License
 
-MIT — inspired by the single-file philosophy of `/brag-slim` and designed to pair with [`pbakaus/impeccable`](https://github.com/pbakaus/impeccable).
+MIT
