@@ -13,12 +13,17 @@ Turn any open local codebase (including split frontend + backend workspaces) int
 
 </div>
 
-<!--
 ## Preview
-Drop your screenshots here, for example:
-![YolMaliyetim Pitch Preview](./docs/yolmaliyetim-preview.png)
-![Web App Pitch Preview](./docs/web-preview.png)
--->
+
+Generated directly from real project codebases — adapting each deck's colors, typography, and custom visual components automatically:
+
+| Flutter Mobile App (Comparison) | Mobile App (Elevation Chart) |
+| :---: | :---: |
+| ![YolMaliyetim Cost Comparison](./docs/preview-yolmaliyetim-compare.png) | ![YolMaliyetim Elevation Profile](./docs/preview-yolmaliyetim-elevation.png) |
+
+<p align="center">
+  <img src="./docs/preview-real-estate-roi.png" alt="Web Platform ROI Simulator & Chart Slide" width="88%" />
+</p>
 
 ---
 
