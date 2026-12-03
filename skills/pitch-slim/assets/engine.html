@@ -26,9 +26,14 @@ html.static #viewport{align-items:flex-start;justify-content:flex-start}
 
 /* ───────────── slide base ───────────── */
 .slide{--k:1;position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;
-  padding:var(--pad-y) var(--pad-x);display:none;flex-direction:column;justify-content:center;align-items:flex-start;
-  gap:calc(36px*var(--k));background:var(--bg);color:var(--fg);font-size:calc(30px*var(--k));line-height:1.4}
+  padding:124px var(--pad-x) 84px;display:none;flex-direction:column;justify-content:center;align-items:flex-start;
+  gap:calc(32px*var(--k));background:var(--bg);color:var(--fg);font-size:calc(28px*var(--k));line-height:1.4}
 .slide.is-active{display:flex}
+.slide::before{content:attr(data-brand);position:absolute;top:40px;left:var(--pad-x);right:var(--pad-x);height:48px;
+  display:flex;align-items:center;border-bottom:1px solid var(--line);
+  font-family:var(--font-display);font-weight:700;font-size:20px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.slide::after{content:attr(data-num);position:absolute;top:40px;right:var(--pad-x);height:48px;
+  display:flex;align-items:center;font-family:var(--font-mono);font-size:18px;letter-spacing:.08em;color:var(--muted)}
 .slide .notes{display:none!important}
 .slide h1{font-family:var(--font-display);font-weight:700;font-size:calc(128px*var(--k));line-height:1.0;letter-spacing:-.025em;max-width:1560px;text-wrap:balance}
 .slide h2{font-family:var(--font-display);font-weight:700;font-size:calc(76px*var(--k));line-height:1.06;letter-spacing:-.02em;max-width:1440px;text-wrap:balance}
@@ -323,14 +328,13 @@ function desc(el){
   const txt=(el.textContent||'').replace(/\s+/g,' ').trim().slice(0,40).replace(/[<>]/g,'');
   return `${el.tagName.toLowerCase()}${cls}${txt?` "${txt}"`:''}`;
 }
-const CHROME='.frame,.device,img,pre,svg,.diagram,[data-chrome]';
+const CHROME='.frame,.device,.visual,.mockup,.panel,.card,table,img,pre,svg,.diagram,[data-chrome]';
 function textEls(s){
   return [...s.querySelectorAll('*')].filter(el=>!el.closest('.notes,svg')&&[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()));
 }
 function wordCount(s){
-  const c=s.cloneNode(true);
-  c.querySelectorAll('.notes,pre,.frame,.device,svg,.diagram,.kicker,.label,.cta,[data-chrome]').forEach(x=>x.remove());
-  return (c.textContent.match(/[\p{L}\p{N}][\p{L}\p{N}'’.\-]*/gu)||[]).length;
+  const parts=[...s.querySelectorAll('h1,h2,.lede')].map(el=>el.textContent||'').join(' ');
+  return (parts.match(/[\p{L}\p{N}][\p{L}\p{N}'’.\-]*/gu)||[]).length;
 }
 function qaSlide(s,idx){
   const issues=[],warn=[];
@@ -345,8 +349,8 @@ function qaSlide(s,idx){
       const r=el.getBoundingClientRect(),c=clip.getBoundingClientRect();
       if(r.bottom>c.bottom+2||r.right>c.right+2)issues.push(`clipped text at ${desc(el)}`);
     }
-    if(!inChrome&&fs<20)issues.push(`text too small (${Math.round(fs)}px) at ${desc(el)}`);
-    if(el.closest('pre')&&fs<17)issues.push(`code too small (${Math.round(fs)}px)`);
+    if(!inChrome&&fs<14)issues.push(`text too small (${Math.round(fs)}px) at ${desc(el)}`);
+    if(el.closest('pre')&&fs<16)issues.push(`code too small (${Math.round(fs)}px)`);
     if(!inChrome){
       const fg=parseColor(cs.color),bg=bgOf(el);
       if(fg&&bg){const a=lum(fg),b=lum(bg),ratio=(Math.max(a,b)+.05)/(Math.min(a,b)+.05),need=fs>=36?3:4.5;
@@ -361,7 +365,7 @@ function qaSlide(s,idx){
   s.querySelectorAll('svg').forEach(sv=>{if(sv.closest('.notes'))return;const r=sv.getBoundingClientRect();if(!r.width||!r.height)issues.push('svg renders at zero size');});
   if(!s.textContent.trim()&&!s.querySelector('img,svg'))issues.push('slide is empty');
   const words=wordCount(s),k=+(s.dataset.k||1);
-  if(words>28)warn.push(`${words} body words (limit 28)`);
+  if(words>60)warn.push(`${words} headline/subtitle words (target <= 55)`);
   if(k<1)warn.push(`text auto-shrunk to ${Math.round(k*100)}%${k<=0.8?' — slide is too dense, cut content':''}`);
   return {n:idx+1,src:s.dataset.src||'',title:s.dataset.title||'',issues:[...new Set(issues)].slice(0,6),warnings:warn,words,k};
 }

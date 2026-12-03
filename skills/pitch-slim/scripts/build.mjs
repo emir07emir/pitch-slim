@@ -116,13 +116,13 @@ function stripTags(s) {
   return s.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
-function countBodyWords(rawSlide) {
-  const cleaned = rawSlide
-    .replace(/<aside\b[\s\S]*?<\/aside>/gi, ' ')
-    .replace(/<pre\b[\s\S]*?<\/pre>/gi, ' ')
-    .replace(/<svg\b[\s\S]*?<\/svg>/gi, ' ')
-    .replace(/<(span|div)\b[^>]*class\s*=\s*["'][^"']*(kicker|label|cta|bar)[^"']*["'][^>]*>[\s\S]*?<\/\1>/gi, ' ');
-  const text = stripTags(cleaned);
+function countNarrativeWords(rawSlide) {
+  // Measure only slide-level headline/subtitle prose so rich UI mockups, tables,
+  // charts, and comparison panels are never penalized or stripped down.
+  const proseParts = [];
+  for (const m of rawSlide.matchAll(/<(h1|h2)\b[^>]*>([\s\S]*?)<\/\1>/gi)) proseParts.push(stripTags(m[2]));
+  for (const m of rawSlide.matchAll(/<p\b[^>]*class\s*=\s*["'][^"']*lede[^"']*["'][^>]*>([\s\S]*?)<\/p>/gi)) proseParts.push(stripTags(m[1]));
+  const text = proseParts.join(' ');
   return (text.match(/[\p{L}\p{N}][\p{L}\p{N}'’.\-]*/gu) || []).length;
 }
 
@@ -181,12 +181,15 @@ for (let idx = 0; idx < slideFiles.length; idx++) {
     failures.push(`${fname}: Headline too long (${plainTitle.length} chars, max 95) — shorten to prevent overflow`);
   }
 
+  const slideNumLabel = `${String(idx + 1).padStart(2, '0')} / ${String(slideFiles.length).padStart(2, '0')}`;
   raw = raw.replace(/^<section\b([^>]*)>/i, (m, attrs) => {
     let next = attrs;
     if (!/\bclass\s*=/.test(next)) next += ' class="slide"';
     else if (!/\bslide\b/.test(next)) next = next.replace(/class\s*=\s*["']/, '$&slide ');
     if (!/\bdata-src\s*=/.test(next)) next += ` data-src="${escapeHtml(fname)}"`;
     if (!/\bdata-title\s*=/.test(next)) next += ` data-title="${attrTitle}"`;
+    if (!/\bdata-brand\s*=/.test(next)) next += ` data-brand="${safeTitle}"`;
+    if (!/\bdata-num\s*=/.test(next)) next += ` data-num="${slideNumLabel}"`;
     return `<section${next}>`;
   });
 
@@ -215,12 +218,12 @@ for (let idx = 0; idx < slideFiles.length; idx++) {
     failures.push(`${fname}: ${liCount} list items on one slide (max 6) — split slide or cut items`);
   }
 
-  // Word budget check (rich enough for real substance, capped against walls of text)
-  const words = countBodyWords(raw);
-  if (words > 65) {
-    failures.push(`${fname}: ${words} body words exceeds stage density limit (max 65, target 25–45)`);
-  } else if (words > 48) {
-    warnings.push(`${fname}: ${words} body words (target 25–45)`);
+  // Narrative prose budget (allows rich UI panels, tables, and charts inside the slide)
+  const words = countNarrativeWords(raw);
+  if (words > 85) {
+    failures.push(`${fname}: Headline + subtitle prose is ${words} words (max 85) — keep top narrative punchy`);
+  } else if (words > 60) {
+    warnings.push(`${fname}: Headline + subtitle prose is ${words} words (target <= 55)`);
   }
 
   // Inline local images & catch broken/external images
