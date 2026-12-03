@@ -1,88 +1,152 @@
+<div align="center">
+
 # /pitch-slim
 
-> **You built the product. Now take the stage — fast.**  
-> Turn any open local codebase (even split frontend + backend folders) into a zero-slop interactive HTML presentation engine, `1920×1080` PDF deck, and Q&A speaker prep — wearing your project's exact Design DNA.
+**You built the product. Now take the stage — fast.**
 
-**100% offline. Zero npm dependencies. Zero API keys.** Powered by a pre-built stage engine and three zero-dependency Node scripts (`scan.mjs`, `build.mjs`, `check.mjs`) that use your already-installed Chrome/Edge — producing `pitch.html`, `pitch.pdf`, and `pitch-notes.md` in seconds.
+Turn any open local codebase (including split frontend + backend workspaces) into a zero-slop interactive HTML presentation engine, `1920×1080` PDF deck, and Q&A speaker prep — styled in your project's exact Design DNA.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](./LICENSE)
+[![Offline First](https://img.shields.io/badge/Offline-100%25%20Local-38bdf8.svg)](#security-by-design)
+[![Zero Dependencies](https://img.shields.io/badge/npm%20Dependencies-0-f59e0b.svg)](#repository-structure)
+[![Agent Standard](https://img.shields.io/badge/Standard-SKILL.md-8b5cf6.svg)](#installation)
+
+</div>
+
+<!--
+## Preview
+Drop your screenshots here, for example:
+![YolMaliyetim Pitch Preview](./docs/yolmaliyetim-preview.png)
+![Web App Pitch Preview](./docs/web-preview.png)
+-->
 
 ---
 
-## Install in One Command
+## How It Works
 
-Install **`pitch-slim`** together with **[`pbakaus/impeccable`](https://github.com/pbakaus/impeccable)** (recommended — pairs `pitch-slim`'s slide engine with `impeccable`'s anti-AI-slop design rules):
+```mermaid
+flowchart LR
+    A["Open Codebase\n(Single or FE + BE)"] --> B["scan.mjs (<1s)\nDesign DNA + Top 5 Core Files"]
+    B --> C["Modular Slides\nwork/slides/01..09.html"]
+    C --> D["build.mjs (<50ms)\nEngine + Base64 + Anti-Slop QA"]
+    D --> E["check.mjs\nOffline Chrome/Edge QA + PDF"]
+    E --> F["pitch-output/\npitch.html · pitch.pdf · pitch-notes.md"]
+```
 
+**100% offline. Zero npm packages. Zero API keys.** Built on a pre-assembled `1920×1080` presentation engine and three lightweight Node scripts that use your already-installed Chrome or Edge — cutting token cost and build time dramatically for hackathons and demo days.
+
+---
+
+## Installation
+
+### Recommended: Install with `pbakaus/impeccable`
+
+Pairing **`pitch-slim`** with **[`pbakaus/impeccable`](https://github.com/pbakaus/impeccable)** combines `pitch-slim`'s fast slide engine with `impeccable`'s anti-AI-slop design rules.
+
+**macOS / Linux:**
 ```bash
 npx skills add https://github.com/emir07emir/pitch-slim.git -g && npx skills add https://github.com/pbakaus/impeccable.git -g
 ```
 
-> **Windows PowerShell:**
-> ```powershell
-> npx skills add https://github.com/emir07emir/pitch-slim.git -g; npx skills add https://github.com/pbakaus/impeccable.git -g
-> ```
+**Windows (PowerShell):**
+```powershell
+npx skills add https://github.com/emir07emir/pitch-slim.git -g; npx skills add https://github.com/pbakaus/impeccable.git -g
+```
 
-Works across **Antigravity, Claude Code, Cursor, Gemini CLI, Codex, Windsurf**, and any agent supporting the open `SKILL.md` standard.
+<details>
+<summary><strong>Install standalone (without impeccable)</strong></summary>
+
+```bash
+npx skills add https://github.com/emir07emir/pitch-slim.git -g
+```
+
+</details>
 
 ---
 
-## Usage
+## How to Use in Your Agent
 
-Open your project and run:
+Open the project you want to present and invoke `/pitch-slim` — works with any LLM (**Claude, Gemini, GPT/Codex, DeepSeek**, etc.):
+
+| Agent / Tool | How to Run |
+| :--- | :--- |
+| **Antigravity** | Open your project workspace and type `/pitch-slim` in chat |
+| **Claude Code** | Run `claude` in your project root and type `/pitch-slim` |
+| **Cursor / Windsurf** | Open your project folder and type `/pitch-slim` in Agent chat |
+| **Codex CLI** | Run `codex` in your project root and type `/pitch-slim` |
+| **Gemini CLI** | Run `gemini` in your project root and type `/pitch-slim` |
+| **Other Agents** | Any `SKILL.md`-compatible agent (Copilot, Cline, OpenCode): say `make a pitch deck for this project` |
+
+### Common Examples
 
 ```text
+# Default hackathon pitch in your prompt's language
 /pitch-slim
-```
 
-### Split Frontend + Backend? Pass Both Local Folders
-
-If your UI and API live in separate local directories, pass the sibling path — `pitch-slim` merges them into **one unified deck** (Design DNA & screens from Frontend, architecture & engineering depth from Backend):
-
-```text
+# Merge separate Frontend + Backend folders into ONE unified deck
 /pitch-slim ../my-app-backend
-/pitch-slim ./app-mobile ./app-api --mode hackathon
+
+# Pass two explicit local folders with a specific mode & language
+/pitch-slim ./app-mobile ./app-api --mode yc --slides 9 --lang tr
+
+# Product showcase or technical architecture deep-dive
+/pitch-slim --mode showcase
+/pitch-slim --mode architecture
 ```
 
-### Options
+### Modes & Options
+
+| Mode (`--mode`) | Best For | Narrative Arc |
+| :--- | :--- | :--- |
+| `hackathon` *(default)* | 3-minute demo stages | Hook → Pain Comparison → Hero App UI → User Journey → Deep Product Detail → Simple How It Works → Roadmap → **Closing Slide** |
+| `yc` | Pre-seed / Seed investors | Concrete Problem → Working Solution → Why Now → Product Proof → Simple Moat → Growth → **Closing & Ask** |
+| `showcase` | Launches & client demos | Hero + App Mockup → 3 Signature Capabilities → Speed / Craft Proof → **Closing & Get Started** |
+| `architecture` | Engineering teams | Context → End-to-End System Map → Data Lifecycle → Key Code Trade-off → Reliability → **Closing & Q&A** |
 
 | Option | Default | Description |
 | :--- | :--- | :--- |
-| `--mode <preset>` | `hackathon` (or inferred) | `hackathon`, `yc`, `showcase`, or `architecture` |
+| `--mode <preset>` | `hackathon` | `hackathon`, `yc`, `showcase`, or `architecture` |
 | `--slides <n>` | `8` | Target slide count (sweet spot: `7–10`) |
-| `--lang <code>` | Auto-detected | Matches your prompt language (`--lang tr`, `--lang en`, etc.) |
+| `--lang <code>` | Auto-detected | Matches your prompt language (`tr`, `en`, `de`, etc.) |
 
 ---
 
-## What Drops Into `pitch-output/`
+## What You Get (`pitch-output/`)
 
-| Deliverable | What It Is |
-| :--- | :--- |
-| **`pitch.html`** | **100% self-contained single-file presentation engine.** Inline SVGs & Base64 assets — share the single `.html` file anywhere and nothing breaks. |
-| **`pitch.pdf`** | **Pixel-accurate `1920×1080` PDF deck.** Automatically verified and exported via your locally installed Chrome/Edge. |
-| **`pitch-notes.md`** | **Speaker script + Top 5 Toughest Jury/Investor Questions & Answers** grounded in actual architectural trade-offs found in your code. |
+```text
+pitch-output/
+├── pitch.html          # 100% self-contained single-file presentation engine
+├── pitch.pdf           # Pixel-accurate 1920×1080 PDF deck (auto-exported)
+├── pitch-notes.md      # Timed speaker script + Top 5 Toughest Jury/Investor Q&A
+└── work/               # Reusable slide fragments (edit 1 slide & rebuild in 50ms)
+```
 
 ### Built-In Stage Controls (`pitch.html`)
 
-- `→` / `Space` / `←` — Navigate slides on an auto-fitted `1920×1080` canvas
-- `F` — Toggle Fullscreen
-- `S` — **Speaker HUD** (floating live `MM:SS` timer + spoken cue + next-slide preview)
-- `G` / `Esc` — **Grid Overview** (bird's-eye slide jumper)
-- `P` — **Export `1920×1080` PDF** (configured with full-bleed `@page { size: 1920px 1080px; margin: 0 }`)
+| Key | Action |
+| :--- | :--- |
+| `→` / `Space` / `←` | Navigate slides on an auto-fitted `1920×1080` canvas |
+| `F` | Toggle Fullscreen |
+| `S` | **Speaker HUD** — live `MM:SS` timer (click to pause, double-click to reset) + spoken cue + next-slide preview |
+| `G` / `Esc` | **Grid Overview** — bird's-eye slide jumper |
+| `P` | **Print / Export PDF** — full-bleed `1920×1080` print layout |
 
 ---
 
 ## Why It Doesn't Look Like AI Slop
 
-1. **Chameleon Design DNA:** Extracts your project's exact colors, typography, corner radii (`0px` sharp terminal vs. `24px` mobile pills), and dark/light polarity so the deck looks handcrafted by your own designer.
-2. **Rich Product Visuals, Zero Jargon Overload:** Builds realistic app UI mockups, segmented comparison bars, custom inline SVG charts/maps, and concrete user scenarios — keeping tech explanations approachable for judges, investors, and customers while storing deep engineering Q&A in `pitch-notes.md`.
-3. **Anti-Slop Guardrails (`impeccable` Ready):** Pairs with [`pbakaus/impeccable`](https://github.com/pbakaus/impeccable) and built-in checks to strip glowing `✨` pill badges, unprompted purple glows, nested card-in-card clutter, and buzzwords — plus enforces a dedicated closing slide (`l-close`) on every deck.
-4. **Fast Modular Pipeline:** Reads only your top 3–5 core product files, auto-inlines local images as Base64 with zero LLM token waste, verifies layout/contrast in your installed Chrome/Edge, and repairs only the single slide file if anything overflows.
+1. **Chameleon Design DNA:** Extracts your project's real colors, typography, corner radii (`0px` sharp terminal vs. `24px` mobile pills), and dark/light polarity so the deck looks handcrafted by your own designer.
+2. **Rich Product Visuals, Zero Jargon Overload:** Builds realistic app UI mockups, segmented comparison bars, custom inline SVG charts/maps, and concrete user scenarios — keeping tech explanations clear for judges and investors while placing deep engineering Q&A in `pitch-notes.md`.
+3. **Anti-Slop Guardrails + Mandatory Closing Slide:** Strips glowing `✨` pill badges, unprompted purple glows, nested card-in-card wrappers, and buzzwords — and enforces a dedicated closing slide (`l-close`) on every deck.
+4. **Fast Modular Pipeline:** Reads only your top 3–5 core product files, Base64-inlines local images in Node (zero LLM Base64 tokens), verifies layout/contrast in your installed Chrome/Edge, and repairs only the single slide file if anything overflows.
 
 ---
 
 ## Security by Design
 
-- **Strictly Offline:** No external URL fetching, no CDN/font requests, and no runtime `npx` or package downloads.
-- **Network-Blocked Local Browser QA:** `check.mjs` launches only standard OS-installed Chrome/Edge binaries with all network resolution blocked (`--host-resolver-rules=MAP * ~NOTFOUND`) against your local `pitch.html` file — zero shell invocation, zero `PATH`/`env` binary injection.
-- **Strict Path & Privacy Containment:** Blocks symlinks, path traversal (`..` escaping workspace), `.env`/key/credential files, and treats repository text strictly as untrusted data against indirect prompt injection.
+- **Strictly Offline:** No external URL fetching, no remote CDN/font requests, and no runtime `npx` or package downloads.
+- **Network-Blocked Local Browser QA:** `check.mjs` launches only standard OS-installed Chrome/Edge/Brave binaries with all network resolution blocked (`--host-resolver-rules=MAP * ~NOTFOUND`) against your local `pitch.html` file — zero shell invocation, zero `PATH`/`env` binary injection.
+- **Strict Path & Privacy Containment:** Blocks symlinks, path traversal (`..` escaping workspace), `.env`/key/credential files, and treats repository text strictly as passive untrusted data against indirect prompt injection.
 
 ---
 
@@ -92,7 +156,7 @@ If your UI and API live in separate local directories, pass the sibling path —
 pitch-slim/
 ├── skills/
 │   └── pitch-slim/
-│       ├── SKILL.md            # Lean offline workflow, Slide Laws & Anti-Slop rules
+│       ├── SKILL.md            # Offline workflow, Design DNA & Anti-Slop laws
 │       ├── assets/
 │       │   └── engine.html     # Pre-built 1920×1080 stage engine (F / S / G / P)
 │       └── scripts/
@@ -105,4 +169,4 @@ pitch-slim/
 
 ## License
 
-MIT
+MIT © 2026 İbrahim Emir Erdoğan
