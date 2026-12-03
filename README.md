@@ -3,7 +3,7 @@
 > **You built the product. Now take the stage — fast.**  
 > Turn any open local codebase (even split frontend + backend folders) into a zero-slop interactive HTML presentation engine, `1920×1080` print-ready PDF stage, and Q&A speaker prep — wearing your project's exact Design DNA.
 
-**100% offline. Zero npm dependencies. Zero `child_process` calls. Zero API keys.** Powered by a pre-built stage engine and two pure-Node `fs` scripts (`scan.mjs` and `build.mjs`) — built for speed, low token usage, and strict supply-chain safety.
+**100% offline. Zero npm dependencies. Zero API keys.** Powered by a pre-built stage engine and three zero-dependency Node scripts (`scan.mjs`, `build.mjs`, `check.mjs`) that use your already-installed Chrome/Edge — producing `pitch.html`, `pitch.pdf`, and `pitch-notes.md` in seconds.
 
 ---
 
@@ -56,6 +56,7 @@ If your UI and API live in separate local directories, pass the sibling path —
 | Deliverable | What It Is |
 | :--- | :--- |
 | **`pitch.html`** | **100% self-contained single-file presentation engine.** Inline SVGs & Base64 assets — share the single `.html` file anywhere and nothing breaks. |
+| **`pitch.pdf`** | **Pixel-accurate `1920×1080` PDF deck.** Automatically verified and exported via your locally installed Chrome/Edge. |
 | **`pitch-notes.md`** | **Speaker script + Top 5 Toughest Jury/Investor Questions & Answers** grounded in actual architectural trade-offs found in your code. |
 
 ### Built-In Stage Controls (`pitch.html`)
@@ -71,7 +72,7 @@ If your UI and API live in separate local directories, pass the sibling path —
 ## Security by Design
 
 - **Strictly Offline:** No external URL fetching, no CDN/font requests, and no runtime `npx` or package downloads.
-- **No Shell / Subprocess Execution:** Bundled scripts use only Node's built-in `node:fs`, `node:path`, and `node:url` (`0` `child_process` or `net`/`http` imports).
+- **Network-Blocked Local Browser QA:** `check.mjs` launches only standard OS-installed Chrome/Edge binaries with all network resolution blocked (`--host-resolver-rules=MAP * ~NOTFOUND`) against your local `pitch.html` file — zero shell invocation, zero `PATH`/`env` binary injection.
 - **Strict Path & Privacy Containment:** Blocks symlinks, path traversal (`..` escaping workspace), `.env`/key/credential files, and treats repository text strictly as untrusted data against indirect prompt injection.
 
 ---
@@ -87,7 +88,8 @@ pitch-slim/
 │       │   └── engine.html     # Pre-built 1920×1080 stage engine (F / S / G / P)
 │       └── scripts/
 │           ├── scan.mjs        # <1s read-only core-file & Design DNA scanner
-│           └── build.mjs       # <50ms slide merger, Base64 inliner & QA verifier
+│           ├── build.mjs       # <50ms slide merger, Base64 inliner & static QA
+│           └── check.mjs       # Local Chrome/Edge DOM QA + 1920×1080 PDF exporter
 ├── LICENSE
 └── README.md
 ```

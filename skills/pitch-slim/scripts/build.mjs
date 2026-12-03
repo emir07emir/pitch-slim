@@ -215,12 +215,12 @@ for (let idx = 0; idx < slideFiles.length; idx++) {
     failures.push(`${fname}: ${liCount} list items on one slide (max 6) — split slide or cut items`);
   }
 
-  // Word budget check
+  // Word budget check (rich enough for real substance, capped against walls of text)
   const words = countBodyWords(raw);
-  if (words > 42) {
-    failures.push(`${fname}: ${words} body words exceeds stage density limit (max 42, target <= 28)`);
-  } else if (words > 28) {
-    warnings.push(`${fname}: ${words} body words (target <= 28)`);
+  if (words > 65) {
+    failures.push(`${fname}: ${words} body words exceeds stage density limit (max 65, target 25–45)`);
+  } else if (words > 48) {
+    warnings.push(`${fname}: ${words} body words (target 25–45)`);
   }
 
   // Inline local images & catch broken/external images
